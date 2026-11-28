@@ -1,5 +1,11 @@
 FROM node:24-alpine AS node
 
+WORKDIR /app
+
+COPY .npmrc package*.json ./
+
+RUN npm install --omit=dev
+
 FROM php:8.2-apache
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/
@@ -10,6 +16,7 @@ RUN docker-php-ext-install mysqli pdo_mysql \
 	&& sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
 
 COPY --chown=www-data:www-data . /var/www/html
+COPY --from=node --chown=www-data:www-data /app/node_modules /var/www/html/node_modules
 
 RUN sed -i 's/\r$//' /var/www/html/docker-entrypoint.sh
 

@@ -45,7 +45,7 @@ createServer(async (req, res) => {
 
 	if (
 		file.includes('..') ||
-		/\.php$|^config\/|^\.|^index\.js$|^package\.json$|^Dockerfile$|^docker-entrypoint\.sh$/.test(file)
+		/\.php$|^config\/|^\.|^index\.js$|^package\.json$|^Dockerfile$|^docker-entrypoint\.sh$|^node_modules\//.test(file)
 	) {
 		return json(res, 404, {
 			error: 'Not found'
