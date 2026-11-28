@@ -1,0 +1,5 @@
+RedirectMatch 404 /\.
+
+<FilesMatch "^(index\.js|package\.json|docker-entrypoint\.sh|Dockerfile|README\.md)$">
+	Require all denied
+</FilesMatch>
