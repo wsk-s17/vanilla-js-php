@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY .npmrc package*.json ./
 
-RUN npm install --omit=dev
+RUN npm install --omit=dev && mkdir -p node_modules
 
 FROM php:8.2-apache
 
